@@ -1,2 +1,4 @@
-pub mod perceptron;
-mod pybindings;
+pub mod linear_model;
+
+#[cfg(feature = "visualization")]
+pub mod viz;

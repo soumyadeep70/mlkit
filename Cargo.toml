@@ -5,7 +5,10 @@ edition = "2024"
 
 [lib]
 name = "mlkit"
-crate-type = ["cdylib"]
+crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-pyo3 = "0.29.0"
+plotly = { version = "0.14", optional = true }
+
+[features]
+visualization = ["dep:plotly"]
