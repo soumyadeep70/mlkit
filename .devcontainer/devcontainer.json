@@ -1,0 +1,33 @@
+{
+  "name": "Rust container",
+
+  "image": "mcr.microsoft.com/devcontainers/rust",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "fill-labs.dependi",
+        "vadimcn.vscode-lldb",
+        "ms-toolsai.jupyter"
+      ],
+
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+
+        "files.exclude": {
+          "**/.git": true,
+          "**/.DS_Store": true
+        },
+        "search.exclude": {
+          "**/.git": true,
+          "**/target": true
+        }
+      }
+    }
+  },
+
+  "postCreateCommand": "cargo install evcxr_jupyter && evcxr_jupyter --install"
+}
