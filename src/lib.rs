@@ -1,4 +1,4 @@
 pub mod linear_model;
 
-#[cfg(feature = "visualization")]
+#[cfg(feature = "viz")]
 pub mod viz;

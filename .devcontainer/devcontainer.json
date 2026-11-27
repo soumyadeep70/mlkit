@@ -1,8 +1,17 @@
 {
-  "name": "Rust container",
+  "name": "MLKit",
 
   "image": "mcr.microsoft.com/devcontainers/rust",
 
+  "capAdd": [
+    "SYS_PTRACE"
+  ],
+  "securityOpt": [
+    "seccomp=unconfined"
+  ],
+  "remoteEnv": {
+    "RUST_BACKTRACE": "1"
+  },
   "customizations": {
     "vscode": {
       "extensions": [
@@ -15,7 +24,10 @@
 
       "settings": {
         "editor.formatOnSave": true,
-        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "[rust].editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "[toml].editor.defaultFormatter": "tamasfe.even-better-toml",
+        "rust-analyzer.check.command": "clippy",
+        "rust-analyzer.cargo.features": "all",
 
         "files.exclude": {
           "**/.git": true,
